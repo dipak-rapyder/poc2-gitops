@@ -1,0 +1,44 @@
+# Number of app pods
+replicaCount: 2
+
+image:
+  # Amazon ECR repository (created by Terraform in Phase 1)
+  repository: 345063272236.dkr.ecr.ap-south-1.amazonaws.com/poc2-sample-app
+  # Updated automatically by the Jenkins pipeline on every build
+  tag: "initial"
+  pullPolicy: IfNotPresent
+
+# Environment variables passed to the app
+env:
+  APP_NAME: poc2-sample-app
+  APP_ENV: dev
+
+containerPort: 8080
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Kubernetes probes and the ALB health check use this path
+healthPath: /health
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+ingress:
+  enabled: true
+  # IngressClass created by the AWS Load Balancer Controller
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/tags: env=dev,managed-by=argocd
+  path: /
+  pathType: Prefix
