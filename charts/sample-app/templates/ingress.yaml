@@ -10,7 +10,14 @@ metadata:
 spec:
   ingressClassName: {{ .Values.ingress.className }}
   rules:
+    {{- if .Values.ingress.host }}
+    # Host-based routing: only requests for this domain reach the app
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+    {{- else }}
+    # Path-based routing only: any domain reaches the app
     - http:
+    {{- end }}
         paths:
           - path: {{ .Values.ingress.path }}
             pathType: {{ .Values.ingress.pathType }}

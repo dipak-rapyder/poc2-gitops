@@ -40,5 +40,6 @@ ingress:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
     alb.ingress.kubernetes.io/healthcheck-path: /health
     alb.ingress.kubernetes.io/tags: env=dev,managed-by=argocd
+  host: dipak.com
   path: /
   pathType: Prefix
