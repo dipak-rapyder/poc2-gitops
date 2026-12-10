@@ -5,7 +5,7 @@ image:
   # Amazon ECR repository (created by Terraform in Phase 1)
   repository: 345063272236.dkr.ecr.ap-south-1.amazonaws.com/poc2-sample-app
   # Updated automatically by the Jenkins pipeline on every build
-  tag: "8-2b691ab"
+  tag: "10-2b691ab"
   pullPolicy: IfNotPresent
 
 # Environment variables passed to the app
